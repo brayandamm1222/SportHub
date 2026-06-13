@@ -1,0 +1,370 @@
+.workouts-toolbar {
+  --background: #0d1420;
+  --color: #ffffff;
+  border-bottom: 1px solid var(--ion-border-color);
+  
+  .main-title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    
+    .logo-accent {
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+.workouts-content {
+  --background: #0b0f17;
+}
+
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  color: #7b8b9a;
+  
+  p {
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+}
+
+.workout-card {
+  margin: 12px 16px;
+  --background: var(--sporthub-card-bg);
+  border: 1px solid var(--sporthub-card-border);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.workout-card-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+}
+
+.workout-main-info {
+  flex: 1;
+  
+  .workout-sport-badge {
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 6px;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    --padding-top: 4px;
+    --padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+  
+  .workout-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 4px 0 6px 0;
+  }
+  
+  .workout-date-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #7b8b9a;
+    font-weight: 500;
+    
+    ion-icon {
+      font-size: 14px;
+      color: #5c6f84;
+    }
+  }
+}
+
+.workout-stats-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding-left: 16px;
+  
+  .workout-mini-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #111822;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--ion-border-color);
+    
+    ion-icon {
+      font-size: 15px;
+    }
+    
+    .icon-time {
+      color: var(--ion-color-secondary);
+    }
+    
+    .icon-calories {
+      color: var(--ion-color-danger);
+    }
+  }
+}
+
+.empty-state-card {
+  background: var(--sporthub-card-bg);
+  border: 1px dashed var(--sporthub-card-border);
+  border-radius: 16px;
+  margin: 32px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
+  .empty-icon {
+    font-size: 48px;
+    color: #3f4e65;
+    margin-bottom: 12px;
+  }
+  
+  h4 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 6px 0;
+  }
+  
+  p {
+    font-size: 13px;
+    color: #7b8b9a;
+    margin: 0 0 20px 0;
+    max-width: 280px;
+    line-height: 1.4;
+  }
+  
+  ion-button {
+    --border-radius: 10px;
+    height: 40px;
+    margin: 0;
+  }
+}
+
+.add-fab {
+  margin-bottom: env(safe-area-inset-bottom);
+  margin-right: 8px;
+  
+  ion-fab-button {
+    --box-shadow: 0 4px 16px rgba(0, 230, 118, 0.4);
+    --color: #000000;
+    font-size: 24px;
+  }
+}
+
+/* Modal Styling */
+.modal-toolbar {
+  --background: #0d1420;
+  --color: #ffffff;
+  border-bottom: 1px solid var(--ion-border-color);
+  
+  ion-title {
+    font-weight: 700;
+  }
+  
+  ion-button {
+    --color: #7b8b9a;
+  }
+}
+
+.modal-content {
+  --background: #0b0f17;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  font-size: 13px;
+  color: #7b8b9a;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.error-container {
+  margin-top: 4px;
+}
+
+.error-text {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.submit-btn {
+  --background: var(--ion-color-primary);
+  --color: #000000;
+  height: 50px;
+  margin-top: 24px;
+}
+
+/* Details Modal Specific Styles */
+.details-modal {
+  .details-header {
+    text-align: center;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--ion-border-color);
+    padding-bottom: 16px;
+    
+    .details-badge {
+      --padding-start: 12px;
+      --padding-end: 12px;
+      --padding-top: 6px;
+      --padding-bottom: 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    
+    h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 12px 0 8px 0;
+    }
+  }
+  
+  .details-intensity-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #111822;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--ion-border-color);
+    
+    .intensity-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      
+      &.baixa { background: var(--ion-color-success); }
+      &.media { background: var(--ion-color-warning); }
+      &.alta { background: var(--ion-color-danger); }
+    }
+    
+    .intensity-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #7b8b9a;
+    }
+  }
+  
+  .details-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  
+  .detail-stat-box {
+    background: var(--sporthub-card-bg);
+    border: 1px solid var(--sporthub-card-border);
+    border-radius: 16px;
+    padding: 16px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    .detail-stat-icon-wrapper {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    
+    .detail-stat-icon-wrapper.t-date {
+      background: rgba(124, 77, 255, 0.1);
+      color: var(--ion-color-tertiary);
+    }
+    
+    .detail-stat-icon-wrapper.t-time {
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--ion-color-secondary);
+    }
+    
+    .detail-stat-icon-wrapper.t-cal {
+      background: rgba(255, 23, 68, 0.1);
+      color: var(--ion-color-danger);
+    }
+    
+    .detail-stat-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    
+    .detail-stat-lbl {
+      font-size: 10px;
+      color: #7b8b9a;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+  }
+  
+  .details-notes-section {
+    background: #111822;
+    border: 1px solid var(--ion-border-color);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 32px;
+    
+    .notes-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 10px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      
+      ion-icon {
+        font-size: 18px;
+        color: var(--ion-color-primary);
+      }
+    }
+    
+    .notes-content {
+      font-size: 14px;
+      color: #7b8b9a;
+      line-height: 1.5;
+      margin: 0;
+      font-style: italic;
+    }
+  }
+  
+  .details-actions-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    
+    .action-btn-details {
+      height: 48px;
+      margin: 0;
+    }
+  }
+}

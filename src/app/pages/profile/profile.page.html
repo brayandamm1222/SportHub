@@ -1,0 +1,119 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="profile-toolbar">
+    <ion-title class="main-title">Seu <span class="logo-accent">Perfil</span></ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" class="logout-btn" aria-label="Sair da conta">
+        <ion-icon slot="icon-only" name="log-out-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profile-content">
+
+  <div class="loading-wrapper" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Carregando perfil...</p>
+  </div>
+
+  <div *ngIf="!isLoading" class="ion-padding profile-container">
+    
+    <!-- Profile Header / Avatar -->
+    <div class="profile-header">
+      <div class="avatar-container neon-glow">
+        <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+      </div>
+      <h2 class="profile-name">{{ profileForm.get('displayName')?.value || 'Atleta' }}</h2>
+      <p class="profile-email">{{ currentUser?.email }}</p>
+    </div>
+
+    <!-- BMI Indicator Card -->
+    <ion-card class="bmi-card neon-glow" *ngIf="bmi">
+      <ion-card-content class="bmi-content">
+        <div class="bmi-icon">
+          <ion-icon name="fitness-outline" aria-hidden="true"></ion-icon>
+        </div>
+        <div class="bmi-data">
+          <span class="bmi-label">Seu IMC</span>
+          <div class="bmi-value-row">
+            <span class="bmi-value">{{ bmi | number:'1.1-1' }}</span>
+            <ion-badge [class]="'bmi-badge ' + (bmiClassification === 'Peso normal' ? 'success' : 'warning')">
+              {{ bmiClassification }}
+            </ion-badge>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Profile Form -->
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="profile-form">
+      
+      <div class="form-group">
+        <ion-label position="stacked">Nome Completo <ion-text color="danger">*</ion-text></ion-label>
+        <ion-input formControlName="displayName" type="text" placeholder="Seu nome" aria-label="Nome Completo"></ion-input>
+        <div class="error-msg" *ngIf="displayName?.invalid && (displayName?.dirty || displayName?.touched)" role="alert">
+          Nome é obrigatório (mín. 2 caracteres).
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half-width">
+          <ion-label position="stacked">Idade <ion-text color="danger">*</ion-text></ion-label>
+          <ion-input formControlName="age" type="number" placeholder="Anos" aria-label="Idade"></ion-input>
+          <div class="error-msg" *ngIf="age?.invalid && (age?.dirty || age?.touched)" role="alert">
+            Idade inválida.
+          </div>
+        </div>
+
+        <div class="form-group half-width">
+          <ion-label position="stacked">Esporte Favorito <ion-text color="danger">*</ion-text></ion-label>
+          <ion-select formControlName="favoriteSport" interface="popover" placeholder="Selecione" aria-label="Esporte Favorito">
+            <ion-select-option value="Corrida">Corrida</ion-select-option>
+            <ion-select-option value="Ciclismo">Ciclismo</ion-select-option>
+            <ion-select-option value="Musculação">Musculação</ion-select-option>
+            <ion-select-option value="Natação">Natação</ion-select-option>
+            <ion-select-option value="Futebol">Futebol</ion-select-option>
+            <ion-select-option value="Crossfit">Crossfit</ion-select-option>
+            <ion-select-option value="Outros">Outros</ion-select-option>
+          </ion-select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half-width">
+          <ion-label position="stacked">Peso (kg) <ion-text color="danger">*</ion-text></ion-label>
+          <ion-input formControlName="weight" type="number" placeholder="Ex: 75.5" aria-label="Peso em quilogramas"></ion-input>
+          <div class="error-msg" *ngIf="weight?.invalid && (weight?.dirty || weight?.touched)" role="alert">
+            Peso inválido.
+          </div>
+        </div>
+
+        <div class="form-group half-width">
+          <ion-label position="stacked">Altura (m) <ion-text color="danger">*</ion-text></ion-label>
+          <ion-input formControlName="height" type="number" placeholder="Ex: 1.75" aria-label="Altura em metros"></ion-input>
+          <div class="error-msg" *ngIf="height?.invalid && (height?.dirty || height?.touched)" role="alert">
+            Altura inválida.
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedbacks -->
+      <div class="feedback-msg success-msg" *ngIf="successMessage" role="status">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        {{ successMessage }}
+      </div>
+      <div class="feedback-msg error-msg-box" *ngIf="errorMessage" role="alert">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        {{ errorMessage }}
+      </div>
+
+      <ion-button expand="block" type="submit" [disabled]="profileForm.invalid || isSaving" class="submit-btn neon-glow ion-margin-top">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        <span *ngIf="!isSaving">Salvar Alterações</span>
+        <ion-spinner name="crescent" *ngIf="isSaving"></ion-spinner>
+      </ion-button>
+
+    </form>
+
+  </div>
+</ion-content>

@@ -1,0 +1,166 @@
+/* App Global CSS */
+/* ---------------------------------------------------------------------------- */
+
+/* Custom Theme Variables (Imported First) */
+@import "./theme/variables.scss";
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Apply Global Font and Typography */
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessibility Focus States for Keyboard Navigation */
+:focus-visible,
+.ion-focused {
+  outline: 2px solid var(--ion-color-primary) !important;
+  outline-offset: 4px;
+}
+
+/* Premium Card Vibe */
+ion-card {
+  --background: var(--sporthub-card-bg);
+  border: 1px solid var(--sporthub-card-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 16px;
+}
+
+ion-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 230, 118, 0.1);
+  border-color: rgba(0, 230, 118, 0.4);
+}
+
+/* Glowing Neon Elements */
+.neon-glow {
+  box-shadow: 0 0 15px var(--sporthub-neon-glow);
+}
+
+.neon-border {
+  border: 1px solid var(--ion-color-primary);
+}
+
+/* Form Styles */
+ion-input, ion-select, ion-textarea {
+  --background: #1a2232;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  border: 1px solid var(--ion-color-step-200);
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+
+ion-input.ion-focused, ion-select.ion-focused, ion-textarea.ion-focused {
+  border-color: var(--ion-color-primary);
+}
+
+/* Styled Buttons */
+ion-button {
+  --border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  transition: transform 0.15s ease;
+}
+
+ion-button:active {
+  transform: scale(0.97);
+}
+
+/* Typography Enhancements */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #ffffff 0%, var(--ion-color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Tab Bar Styling */
+ion-tab-bar {
+  --background: #0d1420;
+  border-top: 1px solid var(--ion-border-color);
+  padding-bottom: env(safe-area-inset-bottom);
+  height: 64px;
+}
+
+ion-tab-button {
+  --color: #7b8b9a;
+  --color-selected: var(--ion-color-primary);
+  font-weight: 500;
+  font-size: 11px;
+}
+
+/* Badge Neon Glow */
+ion-badge {
+  --background: var(--ion-color-primary);
+  --color: #000000;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+/* Custom list items */
+ion-item {
+  --background: transparent;
+  --border-color: var(--ion-border-color);
+  --padding-start: 0px;
+}
+
+/* Custom Loading Spinner */
+ion-spinner {
+  --color: var(--ion-color-primary);
+}
+
+/* Accessibility: Visually Hidden class (for screen readers only) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Responsive font sizes helper */
+@media (min-width: 576px) {
+  body {
+    font-size: 16px;
+  }
+}
+@media (max-width: 575px) {
+  body {
+    font-size: 14px;
+  }
+}

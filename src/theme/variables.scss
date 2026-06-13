@@ -1,0 +1,103 @@
+/* SportHub Theme Variables */
+
+:root {
+  /** Primary - Athletic Neon Green **/
+  --ion-color-primary: #00e676;
+  --ion-color-primary-rgb: 0, 230, 118;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #00ca68;
+  --ion-color-primary-tint: #1aff84;
+
+  /** Secondary - Electric Cyan **/
+  --ion-color-secondary: #00e5ff;
+  --ion-color-secondary-rgb: 0, 229, 255;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0, 0, 0;
+  --ion-color-secondary-shade: #00c9e0;
+  --ion-color-secondary-tint: #1affff;
+
+  /** Tertiary - Sporty Purple **/
+  --ion-color-tertiary: #7c4dff;
+  --ion-color-tertiary-rgb: 124, 77, 255;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #6d44e0;
+  --ion-color-tertiary-tint: #895eff;
+
+  /** Success **/
+  --ion-color-success: #00e676;
+  --ion-color-success-rgb: 0, 230, 118;
+  --ion-color-success-contrast: #000000;
+  --ion-color-success-contrast-rgb: 0, 0, 0;
+  --ion-color-success-shade: #00ca68;
+  --ion-color-success-tint: #1aff84;
+
+  /** Warning **/
+  --ion-color-warning: #ffea00;
+  --ion-color-warning-rgb: 255, 234, 0;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e0ce00;
+  --ion-color-warning-tint: #ffec1a;
+
+  /** Danger **/
+  --ion-color-danger: #ff1744;
+  --ion-color-danger-rgb: 255, 23, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #e0143c;
+  --ion-color-danger-tint: #ff2e57;
+
+  /** Dark Mode Base Variables (Enforced Always for Sport Vibe) **/
+  --ion-background-color: #0b0f17;
+  --ion-background-color-rgb: 11, 15, 23;
+
+  --ion-text-color: #f3f4f6;
+  --ion-text-color-rgb: 243, 244, 246;
+
+  --ion-border-color: #223049;
+
+  --ion-color-step-50: #121824;
+  --ion-color-step-100: #1a2232;
+  --ion-color-step-150: #212c40;
+  --ion-color-step-200: #29364e;
+  --ion-color-step-250: #30405c;
+  --ion-color-step-300: #384a6a;
+  --ion-color-step-350: #405578;
+  --ion-color-step-400: #475f86;
+  --ion-color-step-450: #4f6994;
+  --ion-color-step-500: #5773a2;
+  --ion-color-step-550: #6882ad;
+  --ion-color-step-600: #7a91b8;
+  --ion-color-step-650: #8ba0c3;
+  --ion-color-step-700: #9cb0ce;
+  --ion-color-step-750: #adc1d9;
+  --ion-color-step-800: #bed1e4;
+  --ion-color-step-850: #cfe1ef;
+  --ion-color-step-900: #e0f0fa;
+  --ion-color-step-950: #f1f8fc;
+
+  /* Custom App Colors */
+  --sporthub-card-bg: #151d2a;
+  --sporthub-card-border: #223049;
+  --sporthub-neon-glow: rgba(0, 230, 118, 0.15);
+  --sporthub-gradient: linear-gradient(135deg, #0b0f17 0%, #151d2a 100%);
+  --sporthub-header-gradient: linear-gradient(90deg, #151d2a 0%, #00e676 150%);
+}
+
+/* Scrollbar styles for modern look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f17;
+}
+::-webkit-scrollbar-thumb {
+  background: #223049;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00e676;
+}

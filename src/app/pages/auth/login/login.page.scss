@@ -1,0 +1,163 @@
+.auth-content {
+  --background: radial-gradient(circle at top, #151d2a 0%, #0b0f17 100%);
+}
+
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding: 16px;
+}
+
+.brand-section {
+  text-align: center;
+  margin-bottom: 32px;
+  
+  .logo-box {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: #151d2a;
+    margin-bottom: 16px;
+    
+    .logo-text {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ion-color-primary);
+      letter-spacing: -1px;
+    }
+  }
+
+  .brand-name {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    
+    .accent-text {
+      color: var(--ion-color-primary);
+    }
+  }
+
+  .brand-tagline {
+    font-size: 14px;
+    color: #7b8b9a;
+    margin: 6px 0 0 0;
+  }
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--sporthub-card-bg);
+  border: 1px solid var(--sporthub-card-border);
+  border-radius: 24px;
+  margin: 0;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.auth-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.input-group {
+  margin-bottom: 16px;
+}
+
+.auth-item {
+  --background: #111822;
+  --border-color: #223049;
+  border: 1px solid #223049;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  
+  .input-icon {
+    color: #5c6f84;
+    font-size: 20px;
+    margin-right: 12px;
+  }
+  
+  ion-input {
+    --color: #ffffff;
+    --placeholder-color: #5c6f84;
+    font-weight: 500;
+  }
+}
+
+.auth-item.ion-focused {
+  border-color: var(--ion-color-primary);
+  box-shadow: 0 0 8px rgba(0, 230, 118, 0.1);
+  
+  .input-icon {
+    color: var(--ion-color-primary);
+  }
+}
+
+.error-container {
+  margin-top: 4px;
+  padding-left: 8px;
+}
+
+.error-text {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.forgot-container {
+  text-align: right;
+  margin-top: -8px;
+  margin-bottom: 24px;
+  
+  .forgot-link {
+    font-size: 13px;
+    color: #7b8b9a;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+    
+    &:hover, &:focus {
+      color: var(--ion-color-primary);
+      outline: none;
+    }
+  }
+}
+
+.auth-btn {
+  --background: var(--ion-color-primary);
+  --color: #000000;
+  font-size: 16px;
+  height: 52px;
+  margin-top: 16px;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 24px;
+  
+  p {
+    font-size: 14px;
+    color: #7b8b9a;
+    margin: 0;
+  }
+  
+  .signup-link {
+    color: var(--ion-color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    
+    &:hover, &:focus {
+      text-decoration: underline;
+      outline: none;
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<ion-content [fullscreen]="true" class="ion-padding auth-content">
+  <div class="auth-container">
+    <div class="brand-section">
+      <div class="logo-box neon-glow neon-border">
+        <span class="logo-text">SH</span>
+      </div>
+      <h1 class="brand-name">Sport<span class="accent-text">Hub</span></h1>
+      <p class="brand-tagline">Sua performance, monitorada ao limite</p>
+    </div>
+
+    <ion-card class="auth-card">
+      <ion-card-header>
+        <ion-card-title class="auth-title">Entrar</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()" novalidate>
+          
+          <!-- E-mail Input -->
+          <div class="input-group">
+            <ion-item lines="none" class="auth-item">
+              <ion-icon name="mail-outline" slot="start" aria-hidden="true" class="input-icon"></ion-icon>
+              <ion-input 
+                type="email" 
+                placeholder="E-mail" 
+                formControlName="email"
+                autocomplete="email"
+                required
+                aria-label="Endereço de E-mail"
+                inputmode="email">
+              </ion-input>
+            </ion-item>
+            <div class="error-container" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="loginForm.get('email')?.errors?.['required']">
+                O e-mail é obrigatório.
+              </ion-text>
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="loginForm.get('email')?.errors?.['email']">
+                Por favor, insira um e-mail válido.
+              </ion-text>
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div class="input-group">
+            <ion-item lines="none" class="auth-item">
+              <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true" class="input-icon"></ion-icon>
+              <ion-input 
+                type="password" 
+                placeholder="Senha" 
+                formControlName="password"
+                required
+                aria-label="Senha"
+                (keyup.enter)="onLogin()">
+              </ion-input>
+            </ion-item>
+            <div class="error-container" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="loginForm.get('password')?.errors?.['required']">
+                A senha é obrigatória.
+              </ion-text>
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="loginForm.get('password')?.errors?.['minlength']">
+                A senha deve conter no mínimo 6 caracteres.
+              </ion-text>
+            </div>
+          </div>
+
+          <!-- Forgot Password -->
+          <div class="forgot-container">
+            <a [routerLink]="['/recovery']" class="forgot-link" aria-label="Esqueceu sua senha? Recuperar senha">Esqueceu a senha?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <ion-button 
+            expand="block" 
+            type="submit" 
+            color="primary" 
+            class="auth-btn neon-glow"
+            [disabled]="isLoading"
+            aria-label="Entrar no aplicativo">
+            <span *ngIf="!isLoading">Entrar</span>
+            <ion-spinner name="crescent" *ngIf="isLoading" aria-hidden="true"></ion-spinner>
+          </ion-button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Não tem uma conta? <a [routerLink]="['/register']" class="signup-link" aria-label="Cadastrar-se no SportHub">Cadastre-se</a></p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

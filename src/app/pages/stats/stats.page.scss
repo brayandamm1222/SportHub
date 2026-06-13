@@ -1,0 +1,295 @@
+.stats-toolbar {
+  --background: var(--ion-background-color);
+  padding: 10px 0;
+}
+
+.main-title {
+  font-size: 24px;
+  font-weight: 700;
+  
+  .logo-accent {
+    color: var(--ion-color-primary);
+  }
+}
+
+.stats-content {
+  --background: var(--ion-background-color);
+}
+
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  
+  p {
+    margin-top: 16px;
+    color: var(--ion-color-step-600);
+    font-weight: 500;
+  }
+}
+
+/* Grid Metrics */
+.stats-grid-container {
+  padding-top: 0;
+  padding-bottom: 24px;
+}
+
+.padding-r-b { padding-right: 8px; }
+.padding-l-b { padding-left: 8px; }
+.margin-t-8 { margin-top: 16px; }
+
+.metric-card {
+  background: var(--sporthub-card-bg);
+  border: 1px solid var(--sporthub-card-border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 230, 118, 0.4);
+  }
+}
+
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+
+  &.m-workouts { background: rgba(0, 230, 118, 0.15); color: var(--ion-color-primary); }
+  &.m-hours { background: rgba(0, 229, 255, 0.15); color: var(--ion-color-secondary); }
+  &.m-avg { background: rgba(124, 77, 255, 0.15); color: var(--ion-color-tertiary); }
+  &.m-cal { background: rgba(255, 23, 68, 0.15); color: var(--ion-color-danger); }
+}
+
+.metric-data {
+  display: flex;
+  flex-direction: column;
+  
+  .metric-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ion-text-color);
+    line-height: 1.2;
+  }
+  
+  .metric-label {
+    font-size: 12px;
+    color: var(--ion-color-step-600);
+    font-weight: 500;
+  }
+}
+
+/* Cards Generics */
+.stats-card {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.card-section-title {
+  font-size: 18px;
+  color: var(--ion-text-color);
+}
+
+.card-section-subtitle {
+  font-size: 13px;
+  color: var(--ion-color-step-600);
+  margin-top: 4px;
+}
+
+/* Bar Chart */
+.chart-card-body {
+  padding-top: 8px;
+}
+
+.chart-container {
+  position: relative;
+  height: 200px;
+  margin-top: 16px;
+  padding-left: 40px; /* Space for grid labels */
+}
+
+.chart-grid-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 20px; /* Space for day labels */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.grid-line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--ion-color-step-200);
+  position: relative;
+  
+  .grid-label {
+    position: absolute;
+    left: 0;
+    top: -8px;
+    font-size: 10px;
+    color: var(--ion-color-step-500);
+  }
+}
+
+.chart-bars-container {
+  position: absolute;
+  top: 0;
+  left: 40px;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding-bottom: 24px; /* Space for day labels */
+}
+
+.chart-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 12%;
+  height: 100%;
+  position: relative;
+  justify-content: flex-end;
+  
+  .bar-val-tooltip {
+    font-size: 10px;
+    color: var(--ion-color-primary);
+    font-weight: bold;
+    margin-bottom: 4px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  
+  &:hover .bar-val-tooltip {
+    opacity: 1;
+  }
+}
+
+.bar-track {
+  width: 16px;
+  background-color: var(--ion-color-step-150);
+  border-radius: 8px;
+  height: calc(100% - 20px);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bar-fill {
+  width: 100%;
+  background-color: var(--ion-color-step-400);
+  border-radius: 8px;
+  transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &.active-bar {
+    background-color: var(--ion-color-primary);
+  }
+}
+
+.bar-day-label {
+  font-size: 11px;
+  color: var(--ion-color-step-600);
+  margin-top: 8px;
+  font-weight: 500;
+  
+  &.highlighted-day {
+    color: var(--ion-text-color);
+  }
+}
+
+/* Empty Chart State */
+.empty-chart-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  text-align: center;
+  
+  ion-icon {
+    font-size: 48px;
+    color: var(--ion-color-step-400);
+    margin-bottom: 16px;
+  }
+  
+  p {
+    font-size: 16px;
+    color: var(--ion-text-color);
+    margin: 0 0 8px 0;
+    font-weight: 600;
+  }
+  
+  .sub {
+    font-size: 13px;
+    color: var(--ion-color-step-600);
+  }
+}
+
+/* Sport Distribution */
+.sport-dist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.sport-dist-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sport-dist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sport-dist-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ion-text-color);
+}
+
+.sport-dist-vals {
+  font-size: 12px;
+  color: var(--ion-color-step-500);
+  
+  strong {
+    color: var(--ion-text-color);
+  }
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--ion-color-step-150);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+  
+  &.color-0 { background-color: var(--ion-color-primary); }
+  &.color-1 { background-color: var(--ion-color-secondary); }
+  &.color-2 { background-color: var(--ion-color-tertiary); }
+  &.color-3 { background-color: var(--ion-color-warning); }
+  &.color-4 { background-color: var(--ion-color-danger); }
+}

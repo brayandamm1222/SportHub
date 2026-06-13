@@ -1,0 +1,237 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="events-toolbar">
+    <ion-title class="main-title">Eventos <span class="logo-accent">Esportivos</span></ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="events-content">
+
+  <!-- Loading state -->
+  <div class="loading-wrapper" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Buscando eventos esportivos...</p>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <!-- Listagem de Eventos -->
+    <div class="events-list-container ion-padding-vertical" *ngIf="events.length > 0">
+      
+      <ion-card *ngFor="let event of events" class="event-card neon-glow">
+        <ion-card-header class="event-card-header">
+          <div class="event-header-row">
+            <ion-badge color="tertiary" class="event-sport-badge">{{ event.sportType }}</ion-badge>
+            <span class="event-creator">Por: {{ event.creatorName }}</span>
+          </div>
+          <ion-card-title class="event-title">{{ event.title }}</ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content class="event-card-body">
+          <p class="event-desc">{{ event.description }}</p>
+          
+          <div class="event-meta-grid">
+            <div class="meta-item">
+              <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+              <span>{{ event.date | date:'dd/MM/yyyy' }} às {{ event.time }}h</span>
+            </div>
+            <div class="meta-item">
+              <ion-icon name="pin-outline" aria-hidden="true"></ion-icon>
+              <span>{{ event.location }}</span>
+            </div>
+          </div>
+          
+          <div class="event-footer-row">
+            <div class="participants-count" [attr.aria-label]="event.participants.length + ' participantes confirmados'">
+              <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+              <span><strong>{{ event.participants.length }}</strong> atleta(s)</span>
+            </div>
+            
+            <ion-button 
+              [color]="isUserParticipating(event) ? 'warning' : 'primary'"
+              [fill]="isUserParticipating(event) ? 'outline' : 'solid'"
+              (click)="toggleParticipation(event)"
+              class="join-btn"
+              [attr.aria-label]="isUserParticipating(event) ? 'Cancelar participação no evento ' + event.title : 'Confirmar presença no evento ' + event.title">
+              <ion-icon [name]="isUserParticipating(event) ? 'close-circle-outline' : 'checkmark-circle-outline'" slot="start" aria-hidden="true"></ion-icon>
+              {{ isUserParticipating(event) ? 'Sair' : 'Participar' }}
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state-card ion-padding" *ngIf="events.length === 0">
+      <ion-icon name="calendar-outline" class="empty-icon" aria-hidden="true"></ion-icon>
+      <h4>Nenhum evento agendado</h4>
+      <p>Nenhum evento esportivo foi agendado ainda. Seja o primeiro a criar um evento e convide seus amigos!</p>
+      <ion-button fill="outline" color="primary" (click)="openAddModal()" aria-label="Criar primeiro evento esportivo agora">
+        Criar Evento
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- FAB para Criar Evento -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="add-fab">
+    <ion-fab-button (click)="openAddModal()" color="primary" aria-label="Criar Novo Evento Esportivo">
+      <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- ==========================================
+       MODAL DE CADASTRO DE EVENTO
+       ========================================== -->
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="closeModal()">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar class="modal-toolbar">
+          <ion-title>Criar Evento</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeModal()" aria-label="Fechar Modal">
+              <ion-icon name="close-outline" slot="icon-only" aria-hidden="true"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="modal-content ion-padding">
+        <form [formGroup]="eventForm" (ngSubmit)="onSaveEvent()" novalidate>
+          
+          <!-- Nome do Evento -->
+          <div class="form-group">
+            <ion-label class="form-label" for="event-title">Nome do Evento *</ion-label>
+            <ion-input 
+              id="event-title"
+              type="text" 
+              placeholder="Ex: Treino Aberto de Corrida, Rachão de Futebol" 
+              formControlName="title"
+              required
+              aria-label="Nome do Evento">
+            </ion-input>
+            <div class="error-container" *ngIf="eventForm.get('title')?.touched && eventForm.get('title')?.invalid">
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="eventForm.get('title')?.errors?.['required']">
+                O nome do evento é obrigatório.
+              </ion-text>
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="eventForm.get('title')?.errors?.['minlength']">
+                O nome deve conter pelo menos 4 caracteres.
+              </ion-text>
+            </div>
+          </div>
+
+          <!-- Descrição -->
+          <div class="form-group">
+            <ion-label class="form-label" for="event-desc">Descrição do Evento *</ion-label>
+            <ion-textarea 
+              id="event-desc"
+              placeholder="Explique o que vai rolar, nível de experiência do treino e recomendações." 
+              formControlName="description"
+              rows="4"
+              required
+              aria-label="Descrição do Evento">
+            </ion-textarea>
+            <div class="error-container" *ngIf="eventForm.get('description')?.touched && eventForm.get('description')?.invalid">
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="eventForm.get('description')?.errors?.['required']">
+                A descrição é obrigatória.
+              </ion-text>
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="eventForm.get('description')?.errors?.['minlength']">
+                A descrição deve conter pelo menos 10 caracteres.
+              </ion-text>
+            </div>
+          </div>
+
+          <!-- Esporte -->
+          <div class="form-group">
+            <ion-label class="form-label" for="event-sport">Esporte *</ion-label>
+            <ion-select 
+              id="event-sport"
+              placeholder="Selecione o esporte" 
+              formControlName="sportType"
+              interface="action-sheet"
+              required
+              aria-label="Tipo de Esporte">
+              <ion-select-option *ngFor="let s of sports" [value]="s">{{ s }}</ion-select-option>
+            </ion-select>
+            <div class="error-container" *ngIf="eventForm.get('sportType')?.touched && eventForm.get('sportType')?.invalid">
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="eventForm.get('sportType')?.errors?.['required']">
+                O esporte é obrigatório.
+              </ion-text>
+            </div>
+          </div>
+
+          <!-- Localização -->
+          <div class="form-group">
+            <ion-label class="form-label" for="event-location">Local *</ion-label>
+            <ion-input 
+              id="event-location"
+              type="text" 
+              placeholder="Ex: Parque do Povo, Quadra Pro" 
+              formControlName="location"
+              required
+              aria-label="Localização do Evento">
+            </ion-input>
+            <div class="error-container" *ngIf="eventForm.get('location')?.touched && eventForm.get('location')?.invalid">
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="eventForm.get('location')?.errors?.['required']">
+                O local é obrigatório.
+              </ion-text>
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="eventForm.get('location')?.errors?.['minlength']">
+                O local deve conter pelo menos 5 caracteres.
+              </ion-text>
+            </div>
+          </div>
+
+          <!-- Data e Hora -->
+          <ion-grid class="ion-no-padding">
+            <ion-row>
+              <ion-col size="6" class="ion-no-padding ion-padding-end">
+                <div class="form-group">
+                  <ion-label class="form-label" for="event-date">Data *</ion-label>
+                  <ion-input 
+                    id="event-date"
+                    type="date" 
+                    formControlName="date"
+                    required
+                    aria-label="Data do Evento">
+                  </ion-input>
+                  <div class="error-container" *ngIf="eventForm.get('date')?.touched && eventForm.get('date')?.invalid">
+                    <ion-text color="danger" class="error-text" role="alert" *ngIf="eventForm.get('date')?.errors?.['required']">
+                      Data obrigatória.
+                    </ion-text>
+                  </div>
+                </div>
+              </ion-col>
+              <ion-col size="6" class="ion-no-padding">
+                <div class="form-group">
+                  <ion-label class="form-label" for="event-time">Hora *</ion-label>
+                  <ion-input 
+                    id="event-time"
+                    type="time" 
+                    formControlName="time"
+                    required
+                    aria-label="Horário do Evento">
+                  </ion-input>
+                  <div class="error-container" *ngIf="eventForm.get('time')?.touched && eventForm.get('time')?.invalid">
+                    <ion-text color="danger" class="error-text" role="alert" *ngIf="eventForm.get('time')?.errors?.['required']">
+                      Hora obrigatória.
+                    </ion-text>
+                  </div>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <!-- Salvar -->
+          <ion-button 
+            expand="block" 
+            type="submit" 
+            color="primary" 
+            class="submit-btn neon-glow"
+            aria-label="Salvar Evento Esportivo">
+            <ion-icon name="save-outline" slot="start" aria-hidden="true"></ion-icon>
+            Criar Evento
+          </ion-button>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

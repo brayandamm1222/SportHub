@@ -1,0 +1,210 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="dashboard-toolbar">
+    <ion-title class="main-title">Sport<span class="logo-accent">Hub</span></ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onLogout()" aria-label="Sair da Conta" class="logout-btn">
+        <ion-icon name="log-out-outline" slot="icon-only" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="dashboard-content">
+  
+  <!-- Loading state -->
+  <div class="loading-wrapper" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Carregando seu painel...</p>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <!-- Seção de Boas-vindas -->
+    <div class="welcome-section ion-padding">
+      <div class="avatar-row">
+        <div class="welcome-text">
+          <p class="greeting">Olá, campeão!</p>
+          <h2 class="athlete-name">{{ userDisplayName }}</h2>
+        </div>
+        <div class="sport-badge-container" *ngIf="profile?.favoriteSport">
+          <ion-badge color="primary" class="sport-badge">
+            <ion-icon [name]="getSportIcon(profile!.favoriteSport)" aria-hidden="true"></ion-icon>
+            {{ profile!.favoriteSport }}
+          </ion-badge>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seção de Ações Rápidas -->
+    <div class="quick-actions ion-padding-horizontal">
+      <ion-grid class="ion-no-padding">
+        <ion-row>
+          <ion-col size="6">
+            <ion-button expand="block" fill="solid" color="primary" routerLink="/tabs/workouts" class="action-btn" aria-label="Adicionar Novo Treino">
+              <ion-icon name="add-outline" slot="start" aria-hidden="true"></ion-icon>
+              Treino
+            </ion-button>
+          </ion-col>
+          <ion-col size="6">
+            <ion-button expand="block" fill="outline" color="secondary" routerLink="/tabs/events" class="action-btn" aria-label="Ver Eventos Esportivos">
+              <ion-icon name="calendar-outline" slot="start" aria-hidden="true"></ion-icon>
+              Eventos
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <!-- Cards de Estatísticas Rápidas -->
+    <div class="stats-overview ion-padding">
+      <h3 class="section-title">Resumo Geral</h3>
+      <ion-grid class="ion-no-padding">
+        <ion-row>
+          <!-- Treinos Realizados -->
+          <ion-col size="4">
+            <div class="stat-card neon-glow">
+              <div class="stat-icon-wrapper w-treinos">
+                <ion-icon name="barbell-outline" aria-hidden="true"></ion-icon>
+              </div>
+              <span class="stat-value">{{ totalWorkouts }}</span>
+              <span class="stat-label">Treinos</span>
+            </div>
+          </ion-col>
+          <!-- Total de Horas -->
+          <ion-col size="4">
+            <div class="stat-card neon-glow">
+              <div class="stat-icon-wrapper w-horas">
+                <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+              </div>
+              <span class="stat-value">{{ totalHours }}h</span>
+              <span class="stat-label">Horas</span>
+            </div>
+          </ion-col>
+          <!-- Calorias Totais -->
+          <ion-col size="4">
+            <div class="stat-card neon-glow">
+              <div class="stat-icon-wrapper w-calorias">
+                <ion-icon name="flame-outline" aria-hidden="true"></ion-icon>
+              </div>
+              <span class="stat-value">{{ totalCalories }}</span>
+              <span class="stat-label">Kcal</span>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <!-- Resumo do Perfil Físico (Caso configurado) -->
+    <ion-card class="physical-summary-card" *ngIf="profile">
+      <ion-card-header>
+        <ion-card-title class="card-section-title">Dados Físicos</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="4" class="phys-col">
+              <span class="phys-label">Idade</span>
+              <span class="phys-val">{{ profile.age }} anos</span>
+            </ion-col>
+            <ion-col size="4" class="phys-col">
+              <span class="phys-label">Peso</span>
+              <span class="phys-val">{{ profile.weight }} kg</span>
+            </ion-col>
+            <ion-col size="4" class="phys-col">
+              <span class="phys-label">Altura</span>
+              <span class="phys-val">{{ profile.height }} m</span>
+            </ion-col>
+          </ion-row>
+          <!-- Cálculo de IMC (se fornecido altura) -->
+          <ion-row *ngIf="profile.height > 0 && profile.weight > 0">
+            <ion-col size="12" class="imc-row ion-no-padding">
+              <div class="imc-container">
+                <span class="imc-label">IMC:</span>
+                <span class="imc-value" [class]="getIMCClass(profile.weight / (profile.height * profile.height))">
+                  {{ (profile.weight / (profile.height * profile.height)) | number:'1.1-1' }}
+                </span>
+                <span class="imc-status">
+                  ({{ getIMCDesc(profile.weight / (profile.height * profile.height)) }})
+                </span>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Card: Último Treino -->
+    <h3 class="section-title ion-padding-horizontal">Última Atividade</h3>
+    <ion-card class="dashboard-card" *ngIf="lastWorkout">
+      <ion-card-header class="card-header-flex">
+        <div>
+          <ion-badge color="secondary" class="card-badge">{{ lastWorkout.sportType }}</ion-badge>
+          <ion-card-title class="card-title-main">{{ lastWorkout.title }}</ion-card-title>
+        </div>
+        <div class="intensity-indicator" [class]="lastWorkout.intensity">
+          {{ lastWorkout.intensity | uppercase }}
+        </div>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-grid class="ion-no-padding">
+          <ion-row>
+            <ion-col size="6" class="workout-detail-col">
+              <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+              <span>{{ lastWorkout.durationMinutes }} Minutos</span>
+            </ion-col>
+            <ion-col size="6" class="workout-detail-col">
+              <ion-icon name="flame-outline" aria-hidden="true"></ion-icon>
+              <span>{{ lastWorkout.calories }} Kcal gastas</span>
+            </ion-col>
+          </ion-row>
+          <ion-row *ngIf="lastWorkout.notes">
+            <ion-col size="12" class="workout-notes-row">
+              <p class="workout-notes">"{{ lastWorkout.notes }}"</p>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="empty-state-card ion-padding" *ngIf="!lastWorkout">
+      <ion-icon name="barbell-outline" class="empty-icon" aria-hidden="true"></ion-icon>
+      <h4>Nenhum treino registrado</h4>
+      <p>Registre seu primeiro treino para começar a acompanhar seu progresso e calorias gastas.</p>
+      <ion-button fill="outline" color="primary" routerLink="/tabs/workouts" aria-label="Cadastrar meu primeiro treino">
+        Registrar Treino
+      </ion-button>
+    </div>
+
+    <!-- Card: Próximo Evento Esportivo -->
+    <h3 class="section-title ion-padding-horizontal">Próximo Compromisso</h3>
+    <ion-card class="dashboard-card event-card" *ngIf="nextEvent">
+      <ion-card-header>
+        <div class="event-header-row">
+          <ion-badge color="tertiary" class="card-badge">{{ nextEvent.sportType }}</ion-badge>
+          <ion-badge color="success" class="confirm-badge" *ngIf="profile && nextEvent.participants.includes(profile.uid)">Inscrito</ion-badge>
+        </div>
+        <ion-card-title class="card-title-main">{{ nextEvent.title }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="event-info-line">
+          <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+          <span>{{ nextEvent.date | date:'dd/MM/yyyy' }} às {{ nextEvent.time }}h</span>
+        </div>
+        <div class="event-info-line">
+          <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+          <span>Local: {{ nextEvent.location }}</span>
+        </div>
+        <p class="event-desc">{{ nextEvent.description }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="empty-state-card ion-padding" *ngIf="!nextEvent">
+      <ion-icon name="calendar-outline" class="empty-icon" aria-hidden="true"></ion-icon>
+      <h4>Nenhum evento agendado</h4>
+      <p>Dê uma olhada nos eventos da comunidade e confirme sua participação.</p>
+      <ion-button fill="outline" color="secondary" routerLink="/tabs/events" aria-label="Explorar eventos esportivos">
+        Ver Eventos
+      </ion-button>
+    </div>
+    
+  </div>
+</ion-content>

@@ -1,0 +1,163 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="stats-toolbar">
+    <ion-title class="main-title">Estatísticas de <span class="logo-accent">Performance</span></ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="stats-content">
+
+  <!-- Loading state -->
+  <div class="loading-wrapper" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Compilando suas estatísticas...</p>
+  </div>
+
+  <div *ngIf="!isLoading">
+    
+    <!-- Resumo dos Números (Cards Superiores) -->
+    <div class="stats-grid-container ion-padding">
+      <ion-grid class="ion-no-padding">
+        <ion-row>
+          <ion-col size="6" class="ion-no-padding padding-r-b">
+            <div class="metric-card neon-glow">
+              <div class="metric-icon m-workouts">
+                <ion-icon name="barbell-outline" aria-hidden="true"></ion-icon>
+              </div>
+              <div class="metric-data">
+                <span class="metric-value">{{ totalWorkouts }}</span>
+                <span class="metric-label">Treinos Totais</span>
+              </div>
+            </div>
+          </ion-col>
+
+          <ion-col size="6" class="ion-no-padding padding-l-b">
+            <div class="metric-card neon-glow">
+              <div class="metric-icon m-hours">
+                <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+              </div>
+              <div class="metric-data">
+                <span class="metric-value">{{ totalHours }}h</span>
+                <span class="metric-label">Horas Treinadas</span>
+              </div>
+            </div>
+          </ion-col>
+        </ion-row>
+
+        <ion-row class="margin-t-8">
+          <ion-col size="6" class="ion-no-padding padding-r-b">
+            <div class="metric-card neon-glow">
+              <div class="metric-icon m-avg">
+                <ion-icon name="calculator-outline" aria-hidden="true"></ion-icon>
+              </div>
+              <div class="metric-data">
+                <span class="metric-value">{{ averageDuration }}m</span>
+                <span class="metric-label">Média de Duração</span>
+              </div>
+            </div>
+          </ion-col>
+
+          <ion-col size="6" class="ion-no-padding padding-l-b">
+            <div class="metric-card neon-glow">
+              <div class="metric-icon m-cal">
+                <ion-icon name="flame-outline" aria-hidden="true"></ion-icon>
+              </div>
+              <div class="metric-data">
+                <span class="metric-value">{{ totalCalories }}</span>
+                <span class="metric-label">Calorias (kcal)</span>
+              </div>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <!-- Gráfico CSS - Evolução Semanal -->
+    <ion-card class="stats-card">
+      <ion-card-header>
+        <ion-card-title class="card-section-title">Evolução Semanal</ion-card-title>
+        <p class="card-section-subtitle">Duração total dos treinos por dia (Semana Atual)</p>
+      </ion-card-header>
+      
+      <ion-card-content class="chart-card-body">
+        
+        <div class="chart-container" *ngIf="maxWeeklyDuration > 0" aria-label="Gráfico de barras de tempo treinado por dia na semana">
+          <!-- Linhas de Grade Traseiras -->
+          <div class="chart-grid-lines">
+            <div class="grid-line"><span class="grid-label">{{ maxWeeklyDuration }}m</span></div>
+            <div class="grid-line"><span class="grid-label">{{ maxWeeklyDuration * 0.75 | number:'1.0-0' }}m</span></div>
+            <div class="grid-line"><span class="grid-label">{{ maxWeeklyDuration * 0.5 | number:'1.0-0' }}m</span></div>
+            <div class="grid-line"><span class="grid-label">{{ maxWeeklyDuration * 0.25 | number:'1.0-0' }}m</span></div>
+            <div class="grid-line"><span class="grid-label">0m</span></div>
+          </div>
+
+          <!-- Barras Semanais -->
+          <div class="chart-bars-container">
+            <div class="chart-bar-col" *ngFor="let day of weeklyStats">
+              <!-- Duração em balão acima da barra -->
+              <span class="bar-val-tooltip" *ngIf="day.duration > 0">{{ day.duration }}m</span>
+              
+              <!-- Barra Própria -->
+              <div class="bar-track">
+                <div 
+                  class="bar-fill neon-glow" 
+                  [style.height.%]="day.percentage"
+                  [class.active-bar]="day.duration > 0"
+                  [attr.aria-label]="day.dayName + ': ' + day.duration + ' minutos de treino'">
+                </div>
+              </div>
+              
+              <!-- Dia da Semana -->
+              <span class="bar-day-label" [class.highlighted-day]="day.duration > 0">{{ day.shortName }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-chart-state" *ngIf="maxWeeklyDuration === 0">
+          <ion-icon name="stats-chart-outline" aria-hidden="true"></ion-icon>
+          <p>Nenhum treino registrado esta semana.</p>
+          <span class="sub">Complete treinos para visualizar seu progresso diário!</span>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Distribuição por Categorias (Esportes) -->
+    <ion-card class="stats-card">
+      <ion-card-header>
+        <ion-card-title class="card-section-title">Distribuição por Esportes</ion-card-title>
+        <p class="card-section-subtitle">Porcentagem de treinos por categoria de atividade</p>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="sport-dist-list" *ngIf="sportDistribution.length > 0">
+          
+          <div class="sport-dist-item" *ngFor="let item of sportDistribution">
+            <div class="sport-dist-header">
+              <span class="sport-dist-name">{{ item.name }}</span>
+              <span class="sport-dist-vals">
+                <strong>{{ item.count }}</strong> treinos ({{ item.percentage }}%)
+              </span>
+            </div>
+            
+            <!-- Barra de Progresso Customizada -->
+            <div class="progress-bar-track">
+              <div 
+                class="progress-bar-fill" 
+                [class]="item.colorClass"
+                [style.width.%]="item.percentage">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="empty-chart-state" *ngIf="sportDistribution.length === 0">
+          <ion-icon name="stats-chart-outline" aria-hidden="true"></ion-icon>
+          <p>Dados insuficientes para categorização.</p>
+          <span class="sub">Registre treinos em esportes variados para ver o gráfico.</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>

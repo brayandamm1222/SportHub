@@ -1,0 +1,312 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="workouts-toolbar">
+    <ion-title class="main-title">Meus <span class="logo-accent">Treinos</span></ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="workouts-content">
+
+  <!-- Loading state -->
+  <div class="loading-wrapper" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Buscando seus treinos...</p>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <!-- Listagem de Treinos -->
+    <div class="workouts-list-container ion-padding-vertical" *ngIf="workouts.length > 0">
+      
+      <ion-card 
+        *ngFor="let workout of workouts" 
+        (click)="viewDetails(workout)" 
+        class="workout-card neon-glow"
+        button="true"
+        [attr.aria-label]="'Visualizar detalhes do treino ' + workout.title">
+        
+        <ion-card-content class="workout-card-inner">
+          <div class="workout-main-info">
+            <div class="sport-badge-container">
+              <ion-badge color="secondary" class="workout-sport-badge">{{ workout.sportType }}</ion-badge>
+            </div>
+            <h3 class="workout-title">{{ workout.title }}</h3>
+            <div class="workout-date-row">
+              <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+              <span>{{ workout.date | date:'dd/MM/yyyy' }}</span>
+            </div>
+          </div>
+          
+          <div class="workout-stats-col">
+            <div class="workout-mini-stat">
+              <ion-icon name="time-outline" aria-hidden="true" class="icon-time"></ion-icon>
+              <span>{{ workout.durationMinutes }} min</span>
+            </div>
+            <div class="workout-mini-stat">
+              <ion-icon name="flame-outline" aria-hidden="true" class="icon-calories"></ion-icon>
+              <span>{{ workout.calories }} kcal</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state-card ion-padding" *ngIf="workouts.length === 0">
+      <ion-icon name="barbell-outline" class="empty-icon" aria-hidden="true"></ion-icon>
+      <h4>Nenhum treino encontrado</h4>
+      <p>Você ainda não registrou nenhum treino. Clique no botão de mais (+) para registrar sua primeira atividade!</p>
+      <ion-button fill="outline" color="primary" (click)="openAddModal()" aria-label="Cadastrar meu primeiro treino agora">
+        Registrar Treino
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- FAB para Adicionar Treino -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="add-fab">
+    <ion-fab-button (click)="openAddModal()" color="primary" aria-label="Cadastrar Novo Treino">
+      <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- ==========================================
+       MODAL DE CADASTRO / EDIÇÃO DE TREINO
+       ========================================== -->
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="closeModal()">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar class="modal-toolbar">
+          <ion-title>{{ isEditMode ? 'Editar Treino' : 'Novo Treino' }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeModal()" aria-label="Fechar Modal">
+              <ion-icon name="close-outline" slot="icon-only" aria-hidden="true"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="modal-content ion-padding">
+        <form [formGroup]="workoutForm" (ngSubmit)="onSaveWorkout()" novalidate>
+          
+          <!-- Nome do Treino -->
+          <div class="form-group">
+            <ion-label class="form-label" for="workout-title">Nome do Treino *</ion-label>
+            <ion-input 
+              id="workout-title"
+              type="text" 
+              placeholder="Ex: Corrida Matinal, Pernas, Peito" 
+              formControlName="title"
+              required
+              aria-label="Nome do Treino">
+            </ion-input>
+            <div class="error-container" *ngIf="workoutForm.get('title')?.touched && workoutForm.get('title')?.invalid">
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="workoutForm.get('title')?.errors?.['required']">
+                O nome do treino é obrigatório.
+              </ion-text>
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="workoutForm.get('title')?.errors?.['minlength']">
+                O nome deve conter pelo menos 3 caracteres.
+              </ion-text>
+            </div>
+          </div>
+
+          <!-- Esporte -->
+          <div class="form-group">
+            <ion-label class="form-label" for="workout-sport">Esporte *</ion-label>
+            <ion-select 
+              id="workout-sport"
+              placeholder="Selecione o esporte" 
+              formControlName="sportType"
+              interface="action-sheet"
+              required
+              aria-label="Tipo de Esporte">
+              <ion-select-option *ngFor="let s of sports" [value]="s">{{ s }}</ion-select-option>
+            </ion-select>
+            <div class="error-container" *ngIf="workoutForm.get('sportType')?.touched && workoutForm.get('sportType')?.invalid">
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="workoutForm.get('sportType')?.errors?.['required']">
+                O esporte é obrigatório.
+              </ion-text>
+            </div>
+          </div>
+
+          <!-- Duração e Calorias -->
+          <ion-grid class="ion-no-padding">
+            <ion-row>
+              <ion-col size="6" class="ion-no-padding ion-padding-end">
+                <div class="form-group">
+                  <ion-label class="form-label" for="workout-duration">Duração (min) *</ion-label>
+                  <ion-input 
+                    id="workout-duration"
+                    type="number" 
+                    placeholder="Minutos" 
+                    formControlName="durationMinutes"
+                    required
+                    aria-label="Duração em Minutos"
+                    inputmode="numeric">
+                  </ion-input>
+                  <div class="error-container" *ngIf="workoutForm.get('durationMinutes')?.touched && workoutForm.get('durationMinutes')?.invalid">
+                    <ion-text color="danger" class="error-text" role="alert" *ngIf="workoutForm.get('durationMinutes')?.errors?.['required']">
+                      Obrigatório.
+                    </ion-text>
+                    <ion-text color="danger" class="error-text" role="alert" *ngIf="workoutForm.get('durationMinutes')?.errors?.['min']">
+                      Mínimo 1m.
+                    </ion-text>
+                  </div>
+                </div>
+              </ion-col>
+              <ion-col size="6" class="ion-no-padding">
+                <div class="form-group">
+                  <ion-label class="form-label" for="workout-calories">Calorias (kcal)</ion-label>
+                  <ion-input 
+                    id="workout-calories"
+                    type="number" 
+                    placeholder="Estimação automática" 
+                    formControlName="calories"
+                    aria-label="Calorias gastas"
+                    inputmode="numeric">
+                  </ion-input>
+                  <div class="error-container" *ngIf="workoutForm.get('calories')?.touched && workoutForm.get('calories')?.invalid">
+                    <ion-text color="danger" class="error-text" role="alert" *ngIf="workoutForm.get('calories')?.errors?.['min']">
+                      Mínimo 0.
+                    </ion-text>
+                  </div>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <!-- Data -->
+          <div class="form-group">
+            <ion-label class="form-label" for="workout-date">Data do Treino *</ion-label>
+            <ion-input 
+              id="workout-date"
+              type="date" 
+              formControlName="date"
+              required
+              aria-label="Data do Treino">
+            </ion-input>
+            <div class="error-container" *ngIf="workoutForm.get('date')?.touched && workoutForm.get('date')?.invalid">
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="workoutForm.get('date')?.errors?.['required']">
+                A data é obrigatória.
+              </ion-text>
+            </div>
+          </div>
+
+          <!-- Intensidade -->
+          <div class="form-group">
+            <ion-label class="form-label" for="workout-intensity">Intensidade *</ion-label>
+            <ion-select 
+              id="workout-intensity"
+              placeholder="Selecione a intensidade" 
+              formControlName="intensity"
+              interface="popover"
+              required
+              aria-label="Intensidade do Treino">
+              <ion-select-option value="baixa">Baixa</ion-select-option>
+              <ion-select-option value="media">Média</ion-select-option>
+              <ion-select-option value="alta">Alta</ion-select-option>
+            </ion-select>
+          </div>
+
+          <!-- Observações -->
+          <div class="form-group">
+            <ion-label class="form-label" for="workout-notes">Observações</ion-label>
+            <ion-textarea 
+              id="workout-notes"
+              placeholder="Como foi o treino? Registre observações de evolução ou cansaço." 
+              formControlName="notes"
+              rows="4"
+              aria-label="Observações do Treino">
+            </ion-textarea>
+          </div>
+
+          <!-- Salvar -->
+          <ion-button 
+            expand="block" 
+            type="submit" 
+            color="primary" 
+            class="submit-btn neon-glow"
+            aria-label="Salvar Treino">
+            <ion-icon name="save-outline" slot="start" aria-hidden="true"></ion-icon>
+            Salvar Treino
+          </ion-button>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- ==========================================
+       MODAL DE DETALHES DE TREINO
+       ========================================== -->
+  <ion-modal [isOpen]="isDetailsModalOpen" (didDismiss)="closeDetailsModal()">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar class="modal-toolbar">
+          <ion-title>Detalhes do Treino</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeDetailsModal()" aria-label="Fechar Detalhes">
+              <ion-icon name="close-outline" slot="icon-only" aria-hidden="true"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="modal-content details-modal ion-padding" *ngIf="selectedWorkout">
+        <div class="details-header">
+          <ion-badge color="secondary" class="details-badge">{{ selectedWorkout.sportType }}</ion-badge>
+          <h2>{{ selectedWorkout.title }}</h2>
+          
+          <div class="details-intensity-row">
+            <span class="intensity-dot" [class]="selectedWorkout.intensity"></span>
+            <span class="intensity-label">Intensidade: {{ selectedWorkout.intensity | titlecase }}</span>
+          </div>
+        </div>
+
+        <div class="details-stats-grid">
+          <div class="detail-stat-box">
+            <div class="detail-stat-icon-wrapper t-date">
+              <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <span class="detail-stat-val">{{ selectedWorkout.date | date:'dd/MM/yyyy' }}</span>
+            <span class="detail-stat-lbl">Realizado em</span>
+          </div>
+
+          <div class="detail-stat-box">
+            <div class="detail-stat-icon-wrapper t-time">
+              <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <span class="detail-stat-val">{{ selectedWorkout.durationMinutes }} min</span>
+            <span class="detail-stat-lbl">Tempo</span>
+          </div>
+
+          <div class="detail-stat-box">
+            <div class="detail-stat-icon-wrapper t-cal">
+              <ion-icon name="flame-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <span class="detail-stat-val">{{ selectedWorkout.calories }} kcal</span>
+            <span class="detail-stat-lbl">Calorias</span>
+          </div>
+        </div>
+
+        <div class="details-notes-section" *ngIf="selectedWorkout.notes">
+          <h4 class="notes-title">
+            <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+            Observações
+          </h4>
+          <p class="notes-content">"{{ selectedWorkout.notes }}"</p>
+        </div>
+
+        <div class="details-actions-section">
+          <ion-button expand="block" fill="solid" color="secondary" (click)="openEditModal(selectedWorkout)" class="action-btn-details" aria-label="Editar Treino">
+            <ion-icon name="create-outline" slot="start" aria-hidden="true"></ion-icon>
+            Editar
+          </ion-button>
+          
+          <ion-button expand="block" fill="outline" color="danger" (click)="onDeleteWorkout(selectedWorkout.id)" class="action-btn-details" aria-label="Excluir Treino">
+            <ion-icon name="trash-outline" slot="start" aria-hidden="true"></ion-icon>
+            Excluir
+          </ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

@@ -1,0 +1,72 @@
+<ion-content [fullscreen]="true" class="ion-padding auth-content">
+  <div class="auth-container">
+    <div class="brand-section">
+      <div class="logo-box neon-glow neon-border">
+        <span class="logo-text">SH</span>
+      </div>
+      <h1 class="brand-name">Sport<span class="accent-text">Hub</span></h1>
+      <p class="brand-tagline">Recupere o acesso aos seus treinos</p>
+    </div>
+
+    <ion-card class="auth-card">
+      <ion-card-header>
+        <div class="header-with-back">
+          <a [routerLink]="['/login']" class="back-link" aria-label="Voltar para a página de Login">
+            <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+          </a>
+          <ion-card-title class="auth-title">Recuperar Senha</ion-card-title>
+        </div>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="recovery-instructions">
+          Insira o e-mail cadastrado na sua conta. Nós enviaremos um link com instruções para redefinição da sua senha.
+        </p>
+
+        <form [formGroup]="recoveryForm" (ngSubmit)="onRecover()" novalidate>
+          
+          <!-- E-mail Input -->
+          <div class="input-group">
+            <ion-item lines="none" class="auth-item">
+              <ion-icon name="mail-outline" slot="start" aria-hidden="true" class="input-icon"></ion-icon>
+              <ion-input 
+                type="email" 
+                placeholder="Seu E-mail" 
+                formControlName="email"
+                required
+                aria-label="Endereço de E-mail"
+                autocomplete="email"
+                inputmode="email"
+                (keyup.enter)="onRecover()">
+              </ion-input>
+            </ion-item>
+            <div class="error-container" *ngIf="recoveryForm.get('email')?.touched && recoveryForm.get('email')?.invalid">
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="recoveryForm.get('email')?.errors?.['required']">
+                O e-mail é obrigatório.
+              </ion-text>
+              <ion-text color="danger" class="error-text" role="alert" *ngIf="recoveryForm.get('email')?.errors?.['email']">
+                Por favor, insira um e-mail válido.
+              </ion-text>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <ion-button 
+            expand="block" 
+            type="submit" 
+            color="primary" 
+            class="auth-btn neon-glow"
+            [disabled]="isLoading"
+            aria-label="Enviar e-mail de recuperação de senha">
+            <span *ngIf="!isLoading">Enviar Link</span>
+            <ion-spinner name="crescent" *ngIf="isLoading" aria-hidden="true"></ion-spinner>
+          </ion-button>
+        </form>
+
+        <div class="auth-footer">
+          <p><a [routerLink]="['/login']" class="signup-link" aria-label="Voltar para a tela de Login">Voltar para o Login</a></p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

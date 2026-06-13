@@ -1,0 +1,221 @@
+.profile-toolbar {
+  --background: var(--ion-background-color);
+  padding: 10px 0;
+}
+
+.main-title {
+  font-size: 24px;
+  font-weight: 700;
+  
+  .logo-accent {
+    color: var(--ion-color-primary);
+  }
+}
+
+.logout-btn {
+  --color: var(--ion-color-danger);
+}
+
+.profile-content {
+  --background: var(--ion-background-color);
+}
+
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  
+  p {
+    margin-top: 16px;
+    color: var(--ion-color-step-600);
+    font-weight: 500;
+  }
+}
+
+.profile-container {
+  padding-bottom: 40px;
+}
+
+/* Header */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+  margin-top: 16px;
+}
+
+.avatar-container {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--sporthub-card-bg);
+  border: 2px solid var(--ion-color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  
+  ion-icon {
+    font-size: 40px;
+    color: var(--ion-color-primary);
+  }
+}
+
+.profile-name {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: var(--ion-text-color);
+}
+
+.profile-email {
+  font-size: 14px;
+  color: var(--ion-color-step-500);
+  margin: 0;
+}
+
+/* BMI Card */
+.bmi-card {
+  margin: 0 0 24px 0;
+  background: var(--sporthub-card-bg);
+  border: 1px solid var(--ion-color-step-200);
+}
+
+.bmi-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.bmi-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(0, 229, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  ion-icon {
+    font-size: 24px;
+    color: var(--ion-color-secondary);
+  }
+}
+
+.bmi-data {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.bmi-label {
+  font-size: 13px;
+  color: var(--ion-color-step-500);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.bmi-value-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bmi-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ion-text-color);
+}
+
+.bmi-badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  
+  &.success {
+    background: rgba(0, 230, 118, 0.2);
+    color: var(--ion-color-primary);
+  }
+  
+  &.warning {
+    background: rgba(255, 234, 0, 0.2);
+    color: var(--ion-color-warning);
+  }
+}
+
+/* Form Styles */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  
+  ion-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ion-color-step-600);
+    margin-bottom: 4px;
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.half-width {
+  flex: 1;
+}
+
+.error-msg {
+  color: var(--ion-color-danger);
+  font-size: 12px;
+  margin-top: 4px;
+  margin-left: 8px;
+}
+
+/* Feedbacks */
+.feedback-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 8px;
+  
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.success-msg {
+  background: rgba(0, 230, 118, 0.1);
+  color: var(--ion-color-primary);
+  border: 1px solid rgba(0, 230, 118, 0.3);
+}
+
+.error-msg-box {
+  background: rgba(255, 23, 68, 0.1);
+  color: var(--ion-color-danger);
+  border: 1px solid rgba(255, 23, 68, 0.3);
+}
+
+.submit-btn {
+  margin-top: 24px;
+  --background: var(--ion-color-primary);
+  --color: #000;
+  font-weight: 700;
+  height: 48px;
+  font-size: 16px;
+}
